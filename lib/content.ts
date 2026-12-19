@@ -173,7 +173,7 @@ export const projects: Project[] = [
     blurb:
       "An on-device LLM reading app for iPhone and iPad that recaps the chapters you've read so far, without spoilers. Recaps run on Apple's on-device model: hierarchical summarization chunked to its small context window, guided generation for typed output, and grounding checks that retry or drop names not in the source. Work routes across on-device, Claude, OpenAI, Gemini, and Sarvam (Indian languages) by language, connectivity, and privacy setting, and an LLM-judged eval on a name-swapped classic exposes answers that come from model memory.",
     stack: ["SwiftUI", "Foundation Models", "Multi-LLM", "Evals"],
-    link: "https://keepsake-app-nu.vercel.app",
+    link: "https://testflight.apple.com/join/DWCk9t2J",
   },
   {
     name: "Agent Memory",
