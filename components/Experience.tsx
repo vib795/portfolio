@@ -123,10 +123,8 @@ function RoleRow({
 }
 
 export default function Experience() {
-  const first = experience[0];
-  const firstPos = first.positions[0];
   const [open, setOpen] = useState<string | null>(
-    `${first.company}/${firstPos.title}/${firstPos.clientRoles?.[0]?.role ?? ""}`,
+    `${experience[0].company}/${experience[0].positions[0].title}`,
   );
   const toggle = (id: string) => setOpen((cur) => (cur === id ? null : id));
 
@@ -144,8 +142,8 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Laid out like the resume: employer, then each title held there,
-            then (at EY) the client roles under that title. */}
+        {/* Laid out like the resume: employer, any titles held there, then
+            the roles. */}
         {experience.map((emp) => (
           <div key={emp.company}>
             <Line period={emp.period} className="pb-4 pt-10">
@@ -153,43 +151,25 @@ export default function Experience() {
                 {emp.company}
                 <span className="text-base text-ink-faint"> · {emp.meta}</span>
               </h3>
+              {emp.titles?.map((t) => (
+                <p key={t} className="mt-1 text-sm text-ink-soft">
+                  {t}
+                </p>
+              ))}
             </Line>
 
             {emp.positions.map((pos) => {
-              const base = `${emp.company}/${pos.title}`;
-              if (!pos.clientRoles) {
-                const id = `${base}/`;
-                return (
-                  <RoleRow
-                    key={id}
-                    title={pos.title}
-                    period={pos.period}
-                    points={pos.points ?? []}
-                    open={open === id}
-                    onToggle={() => toggle(id)}
-                  />
-                );
-              }
+              const id = `${emp.company}/${pos.title}`;
               return (
-                <div key={base}>
-                  <Line period={pos.period} className="py-3">
-                    <p className="font-medium text-accent">{pos.title}</p>
-                  </Line>
-                  {pos.clientRoles.map((cr) => {
-                    const id = `${base}/${cr.role}`;
-                    return (
-                      <RoleRow
-                        key={id}
-                        title={cr.role}
-                        sub={`Client role · ${cr.client}`}
-                        period={cr.period}
-                        points={cr.points}
-                        open={open === id}
-                        onToggle={() => toggle(id)}
-                      />
-                    );
-                  })}
-                </div>
+                <RoleRow
+                  key={id}
+                  title={pos.title}
+                  sub={pos.detail}
+                  period={pos.period}
+                  points={pos.points}
+                  open={open === id}
+                  onToggle={() => toggle(id)}
+                />
               );
             })}
           </div>

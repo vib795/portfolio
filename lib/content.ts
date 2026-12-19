@@ -63,12 +63,12 @@ export const marquee = [
 export const about = {
   heading: { lead: "11 years of backend.", tail: "Now building agents." },
   paragraphs: [
-    "I'm an AI engineer with 11 years building production systems in financial services, four of those years embedded at Fidelity Investments as an EY consultant: event-driven microservices, an institutional managed-accounts platform holding ~$1B in assets, and a high-traffic retail investing platform.",
-    "Now I build GenAI and agentic systems end to end: an agentic onboarding system that took application provisioning from a sprint's worth of work to hours, GitHub Copilot enablement for 200+ developers, Copilot skills adopted across a 300+ person client vertical, and Code-Analyzer, a code-intelligence platform for auditing large codebases.",
+    "I'm an AI engineer with 11 years building production systems in financial services, five of those years embedded at Fidelity Investments as an EY consultant: event-driven microservices, an institutional managed-accounts platform holding ~$1B in assets, and a high-traffic retail investing platform.",
+    "Now I build GenAI and agentic systems end to end: an agentic onboarding system that took application provisioning from a sprint's worth of work to hours, GitHub Copilot enablement for 100+ developers, BSAs and QAs, Copilot skills adopted across a 300+ person client vertical, and Code-Analyzer, a code-intelligence platform for auditing large codebases.",
     "I own the whole path, from RAG architecture and the eval harness that gates every change, through Python services and AWS event-driven infrastructure, to the CI that ships it.",
   ],
   stack: [
-    { label: "Languages", items: ["Python", "Go", "Java", "TypeScript", "SQL"] },
+    { label: "Languages", items: ["Python", "Go", "Java", "TypeScript", "Swift", "SQL"] },
     {
       label: "GenAI & Agents",
       items: [
@@ -80,6 +80,7 @@ export const about = {
         "GitHub Copilot",
         "LangGraph",
         "LiteLLM",
+        "On-device LLMs",
         "Pydantic",
       ],
     },
@@ -102,6 +103,7 @@ export const about = {
       label: "Infra & Data",
       items: [
         "AWS",
+        "EKS",
         "Terraform",
         "Kubernetes",
         "Kafka",
@@ -113,7 +115,7 @@ export const about = {
     },
     {
       label: "Delivery",
-      items: ["GitHub Actions", "Datadog", "Splunk", "Sigstore provenance"],
+      items: ["GitHub Actions", "Jenkins", "Datadog", "Splunk", "Sigstore provenance"],
     },
   ],
 };
@@ -157,15 +159,32 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Keepsake",
+    year: "2026",
+    category: "iOS App · Public beta",
+    featured: true,
+    facet: "Apps",
+    stats: [
+      { value: "On-device", label: "LLM recaps" },
+      { value: "5", label: "Model routes" },
+      { value: "TestFlight", label: "Public beta" },
+      { value: "LLM-judged", label: "Retention + spoiler eval" },
+    ],
+    blurb:
+      "An on-device LLM reading app for iPhone and iPad that recaps the chapters you've read so far, without spoilers. Recaps run on Apple's on-device model: hierarchical summarization chunked to its small context window, guided generation for typed output, and grounding checks that retry or drop names not in the source. Work routes across on-device, Claude, OpenAI, Gemini, and Sarvam (Indian languages) by language, connectivity, and privacy setting, and an LLM-judged eval on a name-swapped classic exposes answers that come from model memory.",
+    stack: ["SwiftUI", "Foundation Models", "Multi-LLM", "Evals"],
+    link: "https://keepsake-app-nu.vercel.app",
+  },
+  {
     name: "Agent Memory",
     year: "2026",
     category: "npm Package",
     featured: true,
     facet: "AI Systems",
     stats: [
+      { value: "10,800+", label: "npm downloads" },
       { value: "0", label: "Runtime deps" },
       { value: "113", label: "Tests" },
-      { value: "12", label: "CI jobs" },
       { value: "Sigstore", label: "Provenance" },
     ],
     blurb:
@@ -208,7 +227,6 @@ export const projects: Project[] = [
     name: "Costco Price Match",
     year: "2026",
     category: "AI Agent",
-    featured: true,
     facet: "AI Systems",
     stats: [
       { value: "Nova", label: "Receipt parsing" },
@@ -399,29 +417,23 @@ export const projects: Project[] = [
   },
 ];
 
-/* Mirrors the resume's layout: an employer, the titles held there, and
-   (at EY) the client roles under each title. Bullets keep the resume's
-   bold lead-in as `lead`. */
+/* Mirrors the resume's layout: an employer, then the roles held there.
+   Bullets keep the resume's bold lead-in as `lead`. */
 export type Bullet = { lead: string; text: string };
-
-export type ClientRole = {
-  role: string;
-  client: string;
-  period: string;
-  points: Bullet[];
-};
 
 export type Position = {
   title: string;
+  /** The client or program, for consulting roles. */
+  detail?: string;
   period?: string;
-  /** Consulting titles carry client roles; other titles carry bullets. */
-  clientRoles?: ClientRole[];
-  points?: Bullet[];
+  points: Bullet[];
 };
 
 export type Employer = {
   company: string;
   meta: string;
+  /** Titles held, when they run alongside the roles instead of matching them. */
+  titles?: string[];
   period?: string;
   positions: Position[];
 };
@@ -430,93 +442,112 @@ export const experience: Employer[] = [
   {
     company: "EY",
     meta: "Technology Consulting · Austin, TX",
+    titles: [
+      "Manager, Technology Consulting (Aug 2024 – Present)",
+      "Senior, Technology Consulting (Mar 2021 – Aug 2024)",
+    ],
     period: "Mar 2021 – Present",
     positions: [
       {
-        title: "Manager, Technology Consulting",
-        period: "Aug 2024 – Present",
-        clientRoles: [
+        title: "Software Engineering Manager, AI & Platform",
+        detail: "Client: Fidelity Investments",
+        period: "Aug 2025 – Present",
+        points: [
           {
-            role: "Software Engineering Manager, AI & Platform",
-            client: "Financial-services client",
-            period: "Aug 2025 – Present",
-            points: [
-              {
-                lead: "Code-Analyzer (proof of concept)",
-                text: "Built Code-Analyzer, a code-intelligence platform inspired by a software audit, that makes large unfamiliar codebases auditable on a consulting timeline, where the code is long-lived and described more accurately by its source than its documentation. Treats retrieval over code as a distinct problem from retrieval over prose: tree-sitter and SCIP parsing chunk on AST boundaries rather than token windows, behind a per-client tunable chunking registry with structural isolation between clients.",
-              },
-              {
-                lead: "Tri-store hybrid retrieval",
-                text: "Architected a tri-store backbone because no single index answers code questions well: Qdrant for dense semantic search, Neo4j for call graphs, imports, and symbol references, and OpenSearch BM25 for the rare identifier tokens embeddings handle worst. Fused the three with Reciprocal Rank Fusion and cross-encoder reranking, with tool-calling LLM synthesis routed through LiteLLM so models swap across OpenAI, Anthropic Claude, Gemini, and open-source providers without touching the pipeline.",
-              },
-              {
-                lead: "Eval harness",
-                text: "Built the evaluation harness that gates promotion, with metrics written for code rather than borrowed from prose QA: 30 hand-curated questions across 15 public repositories scored on keyword recall, file-pattern hit rate, cross-module recall, and citation rate against a versioned baseline, so every retrieval, chunking, and model change is measured before it ships. Hybrid retrieval holds 73% keyword recall at 516 ms, with every answer citing its sources in a 15-question synthesis run.",
-              },
-              {
-                lead: "Agentic onboarding",
-                text: "Cut application onboarding from a sprint's worth of work to hours by designing TerraCore Onboarding Agent, a GitHub Copilot reusable prompt whose Python-backed skills raise each request through the owning teams' APIs in a fixed order of operations, with calls that are safe to repeat and a stop for a person wherever credentials are involved; shared across teams through MCP.",
-              },
-              {
-                lead: "Client-wide Copilot tooling",
-                text: "Brought Copilot tooling to the client's 300+ person FI vertical by shipping the onboarding agent, Jira and Confluence skills that let BSAs create stories in bulk, and report-generation automation for QA.",
-              },
-              {
-                lead: "AI enablement",
-                text: "Enabled 200+ EY developers on GitHub Copilot through shared instructions, custom agents and skills, multi-model routing (reasoning models for architecture, Claude for security review, long-context models for large codebases), hands-on labs, and office hours.",
-              },
-            ],
+            lead: "Agentic onboarding",
+            text: "Cut application onboarding from a sprint's worth of work to hours by designing TerraCore Onboarding Agent, a GitHub Copilot reusable prompt whose Python-backed skills raise each request through the owning teams' APIs in a fixed order of operations, with calls that are safe to repeat and a stop for a person wherever credentials are involved; shared across teams through MCP.",
           },
           {
-            role: "Lead Engineer",
-            client: "Fidelity Investments",
-            period: "Jan 2023 – Aug 2025",
-            points: [
-              {
-                lead: "Mainframe retirement analysis",
-                text: "Cut mainframe retirement-impact analysis for Fidelity's PI business from months to minutes across thousands of modules (COBOL, JCL, PL/I, CICS, IMS, DLI) by leading design and delivery of a cloud-native Mainframe Analysis Tool in Go that maps dependencies as a PostgreSQL graph, replacing analysts' manual lookups; later added Gemini to explain modules.",
-              },
-              {
-                lead: "Institutional SMA platform",
-                text: "Launched Fidelity Institutional's Custom Separately Managed Accounts platform with 200–500 high-value institutional accounts (~$1B AUM) by leading design and development of event-driven microservices for advisor-driven onboarding, portfolio updates, compliance holds, terminations, and rebalancing.",
-              },
-              {
-                lead: "Event-driven workflows",
-                text: "Hardened trade allocations, securities servicing, and cash movements against malformed payloads by architecting AWS Lambda workflows on EventBridge pub/sub and SQS background processing, provisioned with Terraform and guarded by JSON schema validation and standardized git hooks.",
-              },
-            ],
+            lead: "Client-wide Copilot tooling",
+            text: "Brought Copilot tooling to the client's 300+ person FI vertical by shipping the onboarding agent, Jira and Confluence skills that let BSAs create stories in bulk, and report-generation automation for QA.",
+          },
+          {
+            lead: "AI enablement",
+            text: "Enabled 100+ developers, BSAs and QAs on Copilot via shared instructions, custom agents and skills, multi-model routing (reasoning models for architecture, Claude for security review, long-context for large codebases), hands-on labs, and office hours.",
+          },
+          {
+            lead: "EKS & AWS pipelines",
+            text: "Built Jenkins CI/CD pipelines that deploy EKS applications and provision native AWS services (IAM, KMS, S3) through Terraform, with IRSA giving each workload a scoped IAM role instead of shared credentials.",
+          },
+          {
+            lead: "Zero-touch rehydration",
+            text: "Automated container rehydration across environments on a cron schedule, with no manual steps.",
+          },
+          {
+            lead: "Code-Analyzer (proof of concept)",
+            text: "Built Code-Analyzer, a code-intelligence platform inspired by a software audit, that makes large unfamiliar codebases auditable on a consulting timeline. Treats retrieval over code as a distinct problem from retrieval over prose: tree-sitter and SCIP parsing chunk on AST boundaries rather than token windows, behind a per-client tunable chunking registry, isolated per client.",
+          },
+          {
+            lead: "Tri-store hybrid retrieval",
+            text: "Architected a tri-store backbone because no single index answers code questions well: Qdrant for dense semantic search, Neo4j for call graphs, imports, and symbol references, and OpenSearch BM25 for the rare identifier tokens embeddings handle worst. Fused them with Reciprocal Rank Fusion and cross-encoder reranking; LLM synthesis runs through LiteLLM across OpenAI, Claude, Gemini, and open models.",
+          },
+          {
+            lead: "Eval harness",
+            text: "Built the evaluation harness that gates promotion, with metrics written for code rather than borrowed from prose QA: 30 hand-curated questions across 15 public repositories scored on keyword recall, file-pattern hit rate, cross-module recall, and citation rate against a versioned baseline, so every retrieval, chunking, and model change is measured before it ships. Hybrid retrieval holds 73% keyword recall at 516 ms, with every answer citing its sources in a 15-question synthesis run.",
           },
         ],
       },
       {
-        title: "Senior, Technology Consulting",
-        period: "Mar 2021 – Aug 2024",
-        clientRoles: [
+        title: "Cohort Lead (Development)",
+        detail: "EY AI Activation Program: Agentic UMA Sleeve Routing",
+        period: "Oct 2026 – Present",
+        points: [
           {
-            role: "Senior Software Engineer",
-            client: "Fidelity Investments",
-            period: "Oct 2021 – Jan 2023",
-            points: [
-              {
-                lead: "Retail investing platform",
-                text: "Let consumers auto-invest from external bank accounts into mutual funds, ETFs, and equities on weekly, bi-weekly, and monthly schedules by modernizing Fidelity's high-traffic retail investing platform across the Periodic Investment Plan, baskets, and the 52-Week Challenge.",
-              },
-              {
-                lead: "Workflow orchestration",
-                text: "Made high-volume periodic cash transfers, securities purchases, and fund allocations observable end to end by building multi-step orchestration on AWS Step Functions, with Terraform, CI/CD, and Datadog logging, tracing, metrics, and alerting.",
-              },
-            ],
+            lead: "Scoping & leadership",
+            text: "Leading a cross-functional cohort scoping an AI agent that sets up and funds Unified Managed Accounts across manager sleeves for wealth-management clients; cut a 7-agent design to an MVP: client context, eligibility, sleeve routing.",
           },
           {
-            role: "Full Stack Developer",
-            client: "Capital Group",
-            period: "Mar 2021 – Sep 2021",
-            points: [
-              {
-                lead: "Securities master",
-                text: "Became Capital Group's source of truth for adding and removing securities and ticker symbols across enterprise platforms by building a securities management platform from scratch, migrating SharePoint to PostgreSQL, containerizing services, and shipping CI/CD across AWS DEV/QA/PROD.",
-              },
-            ],
+            lead: "Agent architecture",
+            text: "Designed a single tool-using LLM agent over deterministic rule tools, with structured outputs, a policy gate, and human approval checkpoints; chose it over a pure rules engine, which handles routine splits but not funding shortfalls or ambiguous classifications, and over RAG, since the inputs are structured records looked up by ID.",
+          },
+          {
+            lead: "Eval-first scoping",
+            text: "Turned the domain expert's routing rules, policy clauses, and labelled examples into a tool inventory and an eval plan scored against the expert's answer key; raised gaps (manager minimums, conflicting classifications, tax limits) as decisions that set MVP scope.",
+          },
+        ],
+      },
+      {
+        title: "Lead Engineer",
+        detail: "Client: Fidelity Investments",
+        period: "Jan 2023 – Aug 2025",
+        points: [
+          {
+            lead: "Mainframe retirement analysis",
+            text: "Cut mainframe retirement-impact analysis for Fidelity's PI business from months to minutes across thousands of modules (COBOL, JCL, PL/I, CICS, IMS, DLI) by leading design and delivery of a cloud-native Mainframe Analysis Tool in Go that maps dependencies as a PostgreSQL graph, replacing analysts' manual lookups; later added Gemini to explain modules.",
+          },
+          {
+            lead: "Institutional SMA platform",
+            text: "Launched Fidelity Institutional's Custom Separately Managed Accounts platform with 200–500 high-value institutional accounts (~$1B AUM) by leading design and development of event-driven microservices for advisor-driven onboarding, portfolio updates, compliance holds, terminations, and rebalancing.",
+          },
+          {
+            lead: "Event-driven workflows",
+            text: "Hardened trade allocations, securities servicing, and cash movements against malformed payloads by architecting AWS Lambda workflows on EventBridge and SQS, provisioned with Terraform and guarded by JSON schema validation.",
+          },
+        ],
+      },
+      {
+        title: "Senior Software Engineer",
+        detail: "Client: Fidelity Investments",
+        period: "Oct 2021 – Jan 2023",
+        points: [
+          {
+            lead: "Retail investing platform",
+            text: "Let consumers invest from external bank accounts into mutual funds, ETFs, and equities on weekly, bi-weekly, and monthly schedules by modernizing Fidelity's high-traffic platform across the Periodic Investment Plan, baskets, and 52-Week Challenge.",
+          },
+          {
+            lead: "Workflow orchestration",
+            text: "Made high-volume periodic cash transfers, securities purchases, and fund allocations observable end to end by building multi-step orchestration on AWS Step Functions, with Terraform, CI/CD, and Datadog logging, tracing, metrics, and alerting.",
+          },
+        ],
+      },
+      {
+        title: "Full Stack Developer",
+        detail: "Client: Capital Group",
+        period: "Mar 2021 – Sep 2021",
+        points: [
+          {
+            lead: "Securities master",
+            text: "Became Capital Group's source of truth for managing securities and ticker symbols across enterprise platforms by building a securities management platform from scratch, migrating SharePoint to PostgreSQL, containerizing services, and shipping AWS CI/CD.",
           },
         ],
       },
